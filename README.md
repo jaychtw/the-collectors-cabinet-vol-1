@@ -3,7 +3,7 @@ Knives that don't kill but appeal.
 
 ## The Collector’s Cabinet · Volume I / 折刀
 
-[Download index.html](https://github.com/jaychtw/the-collectors-cabinet-vol-1/raw/refs/heads/main/index.html) and open the saved file in a WebGL-enabled browser. No build, server or external assets required.
+[Download index.html](https://github.com/jaychtw/the-collectors-cabinet-vol-1/raw/refs/heads/review/atelier-lighting/index.html) and open the saved file in a WebGL-enabled browser. No build, server or external assets required.
 
 Shadow, Aurora, Heritage, Damascus and Carbon are original static display sculptures with procedural finishes. View all five opens the drawer. Select a row to inspect it.
 
@@ -22,7 +22,13 @@ Shadow, Aurora, Heritage, Damascus and Carbon are original static display sculpt
 | Macro | ◎ enables zoom and pan |
 | Reset | ↺ or R |
 
-![Blender studio render](studio/Collection.jpg)
+## Atelier lighting study
+
+[Open the editable scene](studio/Cabinet_Atelier.blend). The two Cycles images use the same framing and the same static meshes. The interactive viewer approximates these materials in real time. Move the studio light to compare reflections and shadows.
+
+| Original | Atelier |
+| --- | --- |
+| ![Original](studio/Before.jpg) | ![Atelier](studio/Atelier.jpg) |
 
 ## Blender studio
 

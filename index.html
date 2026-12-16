@@ -11,7 +11,7 @@ button{color:inherit;font:inherit;cursor:pointer;background:none;border:1px soli
 button:hover,button[aria-pressed=true]{color:var(--gold);background:#dfbc8210;border-color:#dfbc8299}
 :focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 main{flex:auto;position:relative;isolation:isolate;background:linear-gradient(110deg,#42241770,#0004),repeating-linear-gradient(2deg,#502f20,#70462c 2px,#623a24 4px,#4d3023 6px);padding:clamp(7px,1vw,18px);box-shadow:inset 0 0 3px #edbb79,inset 0 0 12px #130b06;border-radius:7px;display:flex;overflow:hidden}
-article{flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 44% 39%,#444343,#27282a 54%,#121215 100%);box-shadow:0 0 0 1px #bc925d88,inset 0 0 42px 9px #070504;isolation:isolate}
+article{flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 44% 39%,#423830,#242124 54%,#100f11 100%);box-shadow:0 0 0 1px #bc925d88,inset 0 0 42px 9px #070504;isolation:isolate}
 article:before{content:'';position:absolute;inset:0;background:var(--grain);opacity:.085}
 #scene{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(0 4px 3px #0008) drop-shadow(3px 16px 12px #000a)}
 #scene:active{cursor:grabbing}
@@ -148,23 +148,31 @@ camera.position.z=24
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true})
 renderer.outputEncoding=T.sRGBEncoding
 renderer.toneMapping=T.ACESFilmicToneMapping
-renderer.toneMappingExposure=1.14
+renderer.toneMappingExposure=1.04
 const pm=new T.PMREMGenerator(renderer)
 function lightTent(){
  const c=document.createElement('canvas');c.width=1024;c.height=512
  let g=c.getContext('2d'),grad=g.createLinearGradient(0,0,0,512)
- ;['#687481','#c7cbd2','#252329','#12141b','#89877f'].forEach((c,j)=>grad.addColorStop(j/4,c))
+ ;['#697584','#343745','#080a0d','#272428','#938470'].forEach((c,j)=>grad.addColorStop(j/4,c))
  g.fillStyle=grad;g.fillRect(0,0,1024,512)
- for(let x of [0,188,371,630,811,944]){
-  g.fillStyle='#090b13';g.fillRect(x,60,67,362)
-  g.fillStyle='#fff8ec';g.fillRect(x+62,68,x===371?125:22,302);g.fillRect(x+92,106,5,262)
+ function softbox(x,y,w,h,colour){
+  const wash=g.createLinearGradient(x,y,x+w,y+.12*h)
+  ;['#111216',colour,'#fffdf5',colour,'#171820'].forEach((v,j)=>wash.addColorStop([0,.17,.39,.71,1][j],v))
+  g.fillStyle=wash;g.fillRect(x,y,w,h)
  }
- g.fillStyle='white';g.fillRect(40,126,428,29);g.fillRect(570,340,384,51)
+ softbox(22,86,116,239,'#ffe6c3')
+ softbox(181,57,31,354,'#c4ddff')
+ softbox(292,85,144,268,'#fff0dc')
+ softbox(503,58,27,352,'#ffdca9')
+ softbox(636,120,119,256,'#fff2d9')
+ softbox(823,44,36,385,'#c5defa')
+ softbox(888,92,89,320,'#fae1b8')
+ g.fillStyle='#ffe8cc';g.fillRect(42,120,412,15);g.fillRect(582,348,358,19)
  const tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding
  const rt=pm.fromEquirectangular(tex);tex.dispose();return rt.texture
 }
 scene.environment=lightTent()
-const key=new T.DirectionalLight(0xfff7e9,1.75),rim=new T.DirectionalLight(0xbedcff,1.15)
+const key=new T.DirectionalLight(0xffedcf,1.55),rim=new T.DirectionalLight(0xbad7ff,.92)
 scene.add(key,rim);rim.position.set(-3,-5,2)
 function surface(kind,i){
  let c
@@ -174,7 +182,10 @@ function surface(kind,i){
   const ctx=c.getContext('2d'),p=ctx.createImageData(c.width,c.height)
   for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
    let a=(x+y*c.width)*4,t=y+10*sin(.019*x+.028*y)+6*cos(.009*x-.019*y),g
-   if(kind==='Grain')g=172+29*cos(.49*t+2*cos(t*.122))+16*sin(t*1.95)+21*sin(.049*t)
+   if(kind==='Grain'){
+    let grain=t+7*sin(x*.006+t*.11)+1.7*sin(.037*x+.28*y)
+    g=148+26*cos(.41*grain+sin(t*.2))+11*sin(grain*2.75)+20*sin(.075*t)+11*sin(y*3.12+x*.067)
+   }
    if(kind==='Strata')g=176+45*sin(1.25*Math.hypot(.84*t+30*sin(x*.009),48*sin(x*.007)))+12*cos(.4*t)
    if(kind==='Twill'){let u=x*.085+y*.085,v=x*.085-y*.085;g=145+57*cos(2*PI*((Math.floor(u)+Math.floor(v))&1?u:v))}
    p.data[a]=p.data[a+1]=p.data[a+2]=g+8*sin(x*71+y*513)
@@ -186,7 +197,7 @@ function surface(kind,i){
  if(kind==='Miniature')map.encoding=T.sRGBEncoding
  return map
 }
-const palette={Satin:0xbac1cc,Silver:0xf4f5fc,Smoke:0x656f7c,Ink:0x323945,Onyx:0x171b20,Honey:0xefb968,Bronze:0xa36b37,Marine:0x2368a7,Petrol:0x2eb4bb,Violet:0x8356a2,Midnight:0x1d3040,Cloud:0xa6cfcf,Slate:0x474b52,Strata:0xc2c5ca,Grain:0xaa6036,Twill:0x535967,Enamel:0x203b43,Miniature:0xffffff}
+const palette={Satin:0xbac1cc,Silver:0xf4f5fc,Smoke:0x656f7c,Ink:0x282e39,Onyx:0x171b20,Honey:0xefb968,Bronze:0xa36b37,Marine:0x2368a7,Petrol:0x2eb4bb,Violet:0x714882,Midnight:0x1d3040,Cloud:0xa6cfcf,Slate:0x474b52,Strata:0xc2c5ca,Grain:0x874d29,Twill:0x535967,Enamel:0x203b43,Miniature:0xffffff}
 const materials=new Map()
 function finish(kind,i,geo){
  let mk=kind==='Miniature'?kind+i:kind
@@ -202,6 +213,9 @@ function finish(kind,i,geo){
   }
   geo.setAttribute('uv',new T.BufferAttribute(uv,2))
   if(kind!=='Miniature'){mat.bumpMap=mat.map;mat.bumpScale=.006}
+ }
+ if(['Midnight','Violet','Grain','Cloud'].includes(kind)){
+  mat=new T.MeshPhysicalMaterial({color:mat.color,metalness:mat.metalness,roughness:mat.roughness,map:mat.map,bumpMap:mat.bumpMap,bumpScale:mat.bumpScale,clearcoat:kind==='Grain'?.19:.28,clearcoatRoughness:.22})
  }
  if(kind==='Silver'){mat.roughness=.135;mat.metalness=.96}
  materials.set(mk,mat);return mat
@@ -224,6 +238,7 @@ function display(w,h,thumb=-1){
  Object.assign(camera,{left:-W/2,right:W/2,top:H/2,bottom:-H/2});camera.updateProjectionMatrix()
  const L=slider.value/100
  key.position.set(L*4,3.2+L,5)
+ canvas.style.filter="drop-shadow(0 3px 2px #0009) drop-shadow("+(-L*5)+"px 10px 8px #000b)"
  objects.forEach((group,i)=>{
   group.visible=overview||i===(thumb<0?item:thumb)
   group.rotation.set(overview||thumb>=0?.29:-rx,overview||thumb>=0?0:ry,overview||thumb>=0?0:-rz,'ZYX')
@@ -309,7 +324,7 @@ function draw(now){
  let ratio=min(devicePixelRatio||1,fast?1:2,Math.sqrt((fast?520000:2300000)/(W*H)))
  let w=max(1,Math.round(W*ratio)),h=max(1,Math.round(H*ratio)),light=slider.value/100
  const narrow=W<H*.95
- tray.style.background='radial-gradient(ellipse at '+(50+light*14)+'% 39%,#444343,#27282a 54%,#121215 100%)'
+ tray.style.background='radial-gradient(ellipse at '+(50+light*14)+'% 39%,#423830,#242124 54%,#100f11 100%)'
  display(w,h)
 }
 function reset(){
