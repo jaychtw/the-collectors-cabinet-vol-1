@@ -12,7 +12,8 @@ Shadow, Aurora, Heritage, Damascus and Carbon are original static display sculpt
 | Action | Control |
 | --- | --- |
 | Select | Thumbnail or 1–5 |
-| Compare | V |
+| Compare | V or View all five |
+| Presentation case | Close case or Open case in comparison view |
 | Flip to reveal reverse artwork | F |
 | Rotate | Drag or arrow keys |
 | Roll | Two-finger twist or Q / E |
@@ -21,13 +22,17 @@ Shadow, Aurora, Heritage, Damascus and Carbon are original static display sculpt
 | Macro | ◎ enables zoom and pan |
 | Reset | ↺ or R |
 
+![Blender studio render](studio/Collection.jpg)
+
 ## Blender studio
 
-[Cabinet.blend](studio/Cabinet.blend) is the editable Blender 5.3.1 scene. Each piece has a named collection. Use the Outliner to isolate a piece, or render the entire set with the supplied camera and Cycles lights. The scene uses abstract illustration units.
+[Cabinet_optimized.blend](studio/Cabinet_optimized.blend) is the editable Blender 5.3.1 scene. Each piece has a named collection. Use the Outliner to isolate a piece, or render the entire set with the supplied camera and Cycles lights. The scene uses abstract illustration units.
+
+The earlier [Cabinet.blend](studio/Cabinet.blend) is kept for comparison. The exporter now preserves the evaluated mesh and split normals on the revised surfaces. Real-time reflections approximate the Cycles materials.
 
 The page embeds the Blender base meshes and Three.js r128. It reconstructs the decorative bevels and uses real-time lighting, procedural textures and reverse artwork. The Cycles render and browser view have distinct finishes. The web version preserves the five objects’ relative lengths in the drawer.
 
-To refresh the embedded geometry after editing, save the scene and run `blender -b studio/Cabinet.blend --python-exit-code 1 -P studio/export.py` from this folder. The exporter expects the existing topology conventions and named collections. It updates geometry only. The browser materials and lighting live in the readable final script of index.html. Keep a copy before experimenting.
+To refresh the embedded geometry after editing, save the scene and run `blender -b studio/Cabinet_optimized.blend --python-exit-code 1 -P studio/export.py` from this folder. The exporter expects the existing topology conventions and named collections. It updates geometry only. The browser materials and lighting live in the readable final script of index.html. Keep a copy before experimenting.
 
 Run `node check.cjs` to build the Three.js scene, validate the meshes and exercise controls with stubbed DOM and WebGL output. This does not test GPU output, device layout, audio or frame rate.
 
