@@ -3,7 +3,7 @@ Knives that don't kill but appeal.
 
 ## The Collector’s Cabinet · Volume I / 折刀
 
-[Download index.html](https://github.com/jaychtw/the-collectors-cabinet-vol-1/raw/refs/heads/main/index.html) and open the saved file in a modern browser. No build, server or external assets required.
+[Download index.html](https://github.com/jaychtw/the-collectors-cabinet-vol-1/raw/refs/heads/main/index.html) and open the saved file in a WebGL-enabled browser. No build, server or external assets required.
 
 Shadow, Aurora, Heritage, Damascus and Carbon are original static display sculptures with procedural finishes. View all five opens the drawer. Select a row to inspect it.
 
@@ -21,4 +21,14 @@ Shadow, Aurora, Heritage, Damascus and Carbon are original static display sculpt
 | Macro | ◎ enables zoom and pan |
 | Reset | ↺ or R |
 
-Run `node check.cjs` in the repository root for software rendering and input checks using stubbed browser objects. Device layout, pointer capture, audio and frame rate still need browser review.
+## Blender studio
+
+[Cabinet.blend](studio/Cabinet.blend) is the editable Blender 5.3.1 scene. Each piece has a named collection. Use the Outliner to isolate a piece, or render the entire set with the supplied camera and Cycles lights. The scene uses abstract illustration units.
+
+The page embeds the Blender base meshes and Three.js r128. It reconstructs the decorative bevels and uses real-time lighting, procedural textures and reverse artwork. The Cycles render and browser view have distinct finishes. The web version preserves the five objects’ relative lengths in the drawer.
+
+To refresh the embedded geometry after editing, save the scene and run `blender -b studio/Cabinet.blend --python-exit-code 1 -P studio/export.py` from this folder. The exporter expects the existing topology conventions and named collections. It updates geometry only. The browser materials and lighting live in the readable final script of index.html. Keep a copy before experimenting.
+
+Run `node check.cjs` to build the Three.js scene, validate the meshes and exercise controls with stubbed DOM and WebGL output. This does not test GPU output, device layout, audio or frame rate.
+
+The original JavaScript software renderer remains playable at [legacy/index.html](legacy/index.html). Its test runs from the legacy folder.

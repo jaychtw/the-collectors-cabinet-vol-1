@@ -1,16 +1,17 @@
-// Minimal DOM stubs for renderer and input regression checks. No browser emulation.
-const source=require('node:fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
-console.log(new Function(`let els={},raf,window={addEventListener(k,f){this[k]=f}},navigator={language:'en'},devicePixelRatio=1,matchMedia=()=>({matches:true}),ResizeObserver=class{observe(){}}
-function requestAnimationFrame(f){raf=f;return 1}
-function el(){return {clientWidth:390,clientHeight:465,style:{setProperty(){}},classList:{toggle(){}},append(){},set innerHTML(s){this.firstChild=el();this.lastChild=el()},setAttribute(){},click(){this.onclick()},setPointerCapture(){},toDataURL(){},getContext(){return {createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(p){this.p=p},fillText(){},fillRect(){}}}}}
-let document={documentElement:{},createElement:el,querySelector:s=>els[s]??=el()}
-document.querySelector('#light').value=-65
-`+source+`
-function check(b){if(!b)throw Error("test failed")}
-for(let i=0;i<5;i++){
- let pixels=new Uint8ClampedArray(400*140*4)
- render(pixels,400,140,i,.38,200,70,-.34,0,0,-.65)
- check(pixels.filter((v,j)=>j%4===3&&v===255).length>9000)
+// Real Three.js scene and input state with stubbed DOM and WebGL output.
+const [lib,app]=require("node:fs").readFileSync("index.html","utf8").split("<script>").slice(1).map(s=>s.split("</script>")[0])
+const T=new Function("let module={exports:{}},exports=module.exports;"+lib+";return module.exports")()
+const mock="let els={},raf,window={addEventListener(k,f){this[k]=f}},navigator={language:'en'},devicePixelRatio=1,matchMedia=()=>({matches:true}),ResizeObserver=class{observe(){}}\nfunction requestAnimationFrame(f){raf=f;return 1}\nfunction el(){return {clientWidth:390,clientHeight:465,style:{setProperty(){}},classList:{toggle(){}},append(){},set innerHTML(s){this.firstChild=el();this.lastChild=el()},setAttribute(){},click(){this.onclick()},setPointerCapture(){},toDataURL(){},getContext(){return {createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(p){this.p=p},fillText(){},drawImage(){},scale(){},beginPath(){},lineTo(){},stroke(){},arc(){},fill(){},getImageData(){return {}},createLinearGradient(){return {addColorStop(){}}},fillRect(){}}}}}\nlet document={documentElement:{},createElement:el,querySelector:s=>els[s]??=el()}\ndocument.querySelector('#light').value=-65\n\nTHREE.WebGLRenderer=class{setSize(){}render(sc,cam){sc.updateMatrixWorld();cam.updateMatrixWorld();if(!cam.projectionMatrix.elements.every(Number.isFinite))throw Error(\"projection\")}}\nTHREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}}\nlet performance={now:()=>1}\n"
+const checks=`function check(b){if(!b)throw Error("test failed")}
+check(objects.length===5)
+for(let o of objects){
+ check(o.children.some(m=>m.name==='Miniature'))
+ for(let m of o.children){
+  const g=m.geometry
+  for(let attr of Object.values(g.attributes))check(attr.array.every(Number.isFinite))
+  if(g.index)check(g.index.array.every(n=>n<g.attributes.position.count))
+  g.computeBoundingBox();check(g.boundingBox.max.x<5&&g.boundingBox.min.x>-5)
+ }
 }
 raf(1)
 let initial=rx; $("#flip").click();check(Math.abs(rx-initial-Math.PI)<.001);reset();check(rx===initial)
@@ -24,4 +25,6 @@ canvas.onpointerdown({...ev,pointerId:1});canvas.onpointermove({...ev,clientX:13
 $('#reset').click();check(!x&&zoom===1&&ry===0)
 $('#macro').click();check(pan&&zoom>3);raf(4)
 window.keydown({key:'r'});check(!pan&&zoom===1)
-return 'pass'`)())
+`
+new Function("THREE",mock+app.split("}\ntry{start()}")[0]+checks+"\n}\nstart()")(T)
+console.log("pass")
