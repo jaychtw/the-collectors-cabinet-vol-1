@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Collector’s Cabinet · I</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121110;color:#f3e9d7;font:14px system-ui;--gold:#e3bc80;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:510px;padding:0 3vw}
+header,footer,section,nav,aside,button,label{display:flex;align-items:center;justify-content:center;gap:12px}
+header,footer{justify-content:space-between;height:clamp(64px,10vh,100px)}
+header strong{font:clamp(20px,2.1vw,34px) Georgia;letter-spacing:-.03em}
+svg{width:35px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.25}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:1px solid #c7ad8238;border-radius:5px;min-height:41px;min-width:42px;padding:0 14px}
+button:hover,button[aria-pressed=true]{color:var(--gold);background:#dfbc8210;border-color:#dfbc8299}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+main{flex:auto;position:relative;isolation:isolate;background:linear-gradient(110deg,#42241770,#0004),repeating-linear-gradient(2deg,#502f20,#70462c 2px,#623a24 4px,#4d3023 6px);padding:clamp(7px,1vw,18px);box-shadow:inset 0 0 3px #edbb79,inset 0 0 12px #130b06;border-radius:7px;display:flex;overflow:hidden}
+article{flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 44% 39%,#444343,#27282a 54%,#121215 100%);box-shadow:0 0 0 1px #bc925d88,inset 0 0 42px 9px #070504;isolation:isolate}
+article:before{content:'';position:absolute;inset:0;background:var(--grain);opacity:.085}
+#scene{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(0 4px 3px #0008) drop-shadow(3px 16px 12px #000a)}
+#scene:active{cursor:grabbing}
+hgroup{position:absolute;top:6%;left:4%;pointer-events:none;text-shadow:0 2px 8px #000;margin:0}
+small,nav span{color:var(--gold);letter-spacing:.17em;text-transform:uppercase;font:600 11px system-ui;letter-spacing:.17em}
+h1{font:normal clamp(36px,5vw,75px)/1 Georgia,serif;letter-spacing:-.04em;margin:.18em 0}
+p{color:#e4d9c9;margin:0;font-size:14px}
+#tools{position:absolute;bottom:5%;right:3%;gap:5px;background:#131312ce;border-radius:5px}
+#tools button{font-size:20px;padding:0 10px}
+#hint{position:absolute;bottom:7%;left:4%;font-size:13px;color:#d3c8b8;pointer-events:none}
+nav{padding-top:15px;gap:1vw}
+nav button{flex:1;flex-direction:column;gap:4px;padding:9px 0;min-width:0}
+nav span{color:inherit;font-size:11px}
+nav canvas{width:92%;max-width:200px;aspect-ratio:5}
+input{accent-color:var(--gold);width:clamp(80px,14vw,230px);cursor:pointer}
+footer{height:68px;color:#d2c5b3}
+[hidden]{display:none!important}
+.all hgroup{display:none}.all #tools,.all #hint{display:none}.all #scene{cursor:pointer}
+@media(max-width:850px){#hint{bottom:15%;font-size:12px}header strong{font-size:19px}aside,section{gap:6px}button{padding:0 9px}nav span{letter-spacing:.03em;font-size:10px}nav button{min-height:62px}svg{width:26px}}
+@media(max-width:620px){
+body{padding:0 10px;min-height:550px}header{height:auto;padding:12px 0;flex-wrap:wrap;gap:8px}header section{width:100%}header strong{font-size:22px}svg{height:27px}aside{margin:auto}button{font-size:13px}
+#tools{right:50%;transform:translateX(50%);bottom:5%}#hint{bottom:calc(5% + 53px);text-align:center;width:100%;left:0}hgroup{top:7%;left:7%}nav{padding-top:10px}nav span{font-size:clamp(8px,2.3vw,11px);letter-spacing:0}footer{font-size:12px;height:58px}footer label{gap:4px}nav canvas{width:100%}}
+@media(max-height:560px) and (orientation:landscape){body{min-height:340px}header,footer{height:47px}nav{padding-top:5px}nav button{min-height:38px;padding:5px}nav canvas,#hint,svg{display:none}h1{font-size:25px}p{font-size:11px}#tools{bottom:2%}hgroup{top:4%}}
+@media(max-width:390px){nav span{font-size:8px}}
+@media(max-width:620px) and (max-height:710px){#hint{display:none}h1{font-size:28px}p{font-size:12px}}
+</style>
+<header><section><svg viewBox="0 0 36 42" aria-hidden="true"><path d="M18 1 34 10V31L18 41 2 31V10Z M26 14 18 9 9 14V27L18 33 26 28 M26 20 19 16 14 19V24L19 27 26 23"/></svg><strong id="brand">The Collector’s Cabinet</strong></section>
+<aside><button id="compare"></button><button id="sound"></button><button id="lang"></button></aside></header>
+<main><article><canvas id="scene" tabindex="0"></canvas>
+<hgroup aria-live="polite"><small id="edition"></small><h1></h1><p></p></hgroup>
+<div id="hint"></div>
+<section id="tools"><button id="minus">−</button><button id="plus">+</button><button id="macro">◎</button><button id="pan">✥</button><button id="reset">↺</button></section>
+</article></main>
+<nav></nav>
+<footer><label>☼ <span id="lamp"></span><input id="light" type="range" min="-250" max="250" value="-65"></label><button id="turn"></button><button id="help">?</button></footer>
+<dialog style="background:#211f1c;color:inherit;border:1px solid #9d835c;border-radius:6px;max-width:min(410px,90vw);line-height:1.7"><div style="white-space:pre-line;margin:10px 8px 22px"></div><form method="dialog"><button>OK</button></form></dialog>
+<script>
+// Solid ornamental reliefs. Coordinates are illustration units.
+const {sin,cos,abs,max,min,pow,PI}=Math, tau=PI*2
+const oval=(x,y,r,h=r,n=48)=>Array.from({length:n},(_,i)=>[x+r*cos(tau*i/n),y+h*sin(tau*i/n)])
+function soft(p,n=2){
+ while(n--)p=p.flatMap(([x,y],i)=>{let [u,v]=p[(i+1)%p.length];return [.24,.76].map(t=>[x+(u-x)*t,y+(v-y)*t])})
+ return p
+}
+function sculpture(i){
+ const faces=[]
+ function relief(p,z,d,b,m){
+  let a=0,c=0
+  for(let [x,y] of p){a+=x/p.length;c+=y/p.length}
+  const ring=(t,h)=>p.map(([x,y],k)=>{
+   let [l,o]=p[(k+p.length-1)%p.length],[r,s]=p[(k+1)%p.length],f=t/(Math.hypot(s-o,r-l)||1)
+   return [x+(o-s)*f,y+(r-l)*f,h]
+  })
+  for(let sign of [-1,1]){
+   let last=ring(0,z*sign)
+   for(let [t,h] of [[0,d-b],[b*.26,d-b*.34],[b,d]]){
+    let next=ring(t,h*sign)
+    next.forEach((v,k)=>{
+     let j=(k+1)%p.length
+     faces.push([last[k],last[j],v,m],[v,last[j],next[j],m])
+    })
+    last=next
+   }
+   last.forEach((v,k)=>faces.push([[a,c,d*sign],v,last[(k+1)%p.length],m]))
+  }
+ }
+ const metal=['graphite','ice','steel','waves','steel'][i],trim=['nickel','violet','gold','gold','blue'][i]
+ const left=[
+ [[-486,0],[-334,-42],[-49,-45],[23,-34],[23,34],[-49,45],[-334,42]],
+ [[-486,-46],[-290,-37],[0,-63],[30,50],[-220,61],[-385,36]],
+ [[-485,-28],[-430,-38],[-90,-40],[22,-33],[18,45],[-333,47],[-441,14]],
+ [[-485,-54],[-340,-40],[-70,-70],[26,-56],[24,46],[-225,61],[-378,38]],
+ [[-480,-36],[-372,-54],[-40,-54],[8,-32],[8,53],[-423,53]]
+ ][i]
+ relief(soft(left,1),0,14,4,metal)
+ // Raised fields catch the studio highlights
+ if(i===0)for(let s of [1,-1])relief([[-434,0],[-310,-31*s],[-32,-34*s],[-30,-4*s]].slice()[s===1?'slice':'reverse'](),13,17,1,'slate')
+ let base=[
+ [[-54,-49],[-20,-67],[420,-67],[480,-36],[480,36],[420,67],[-20,67],[-54,49]],
+ [[-51,-47],[77,-82],[308,-77],[492,-6],[443,64],[240,40],[93,77],[-44,59]],
+ [[-58,-58],[88,-62],[280,-45],[461,-68],[487,66],[322,53],[153,44],[-60,73]],
+ [[-58,-68],[48,-79],[255,-50],[464,-93],[486,39],[397,60],[200,46],[64,82],[-51,60]],
+ [[-54,-48],[-22,-71],[295,-70],[477,-34],[451,52],[394,74],[130,51],[-48,69]]
+ ][i]
+ let p=soft(base,i===0||i===4?1:3)
+ relief(p,0,26,6,trim)
+ relief(p.map(([x,y])=>[210+(x-210)*.984,y*.93]),25,39,9,['black','aurora','gold','ink','weave'][i])
+ if(i===0){
+  relief(soft([[64,-43],[411,-43],[448,-22],[448,22],[411,43],[64,43]],1),38,42,2,'graphite')
+  for(let j=0;j<25;j++){
+   let x=90+j*13
+   relief([[x,-34],[x+6,-34],[x-9,34],[x-15,34]],41,45,1.8,'black')
+  }
+ }else if(i===2){
+  relief(soft([[54,-51],[190,-43],[373,-42],[367,43],[164,36],[54,51]]),38,45,5,'wood')
+  for(let x of [90,338])relief(oval(x,0,7),44,48,2,'gold')
+ }else if(i===3){
+  for(let j=0;j<12;j++){
+   let x=76+j*30,y=12*sin(j*.6)
+   relief(oval(x,y,14,26),38,42,2,'gold')
+   relief(oval(x,y,12,24),41,44,1,'ink')
+   relief(oval(x,y,5,15),43,46,1,'pearl')
+  }
+ }else for(let j=0;j<3;j++){
+  let x=301+j*24
+  relief([[x,-39],[x+9,-39],[x-31,34],[x-40,34]],38,43,2,trim)
+ }
+ for(let [r,d,m] of [[41,44,'ink'],[36,49,trim],[29,52,'black'],[23,54,trim],[20,56,'ink']])relief(oval(9,0,r),d-6,d,2,m)
+ relief([[9,-15],[18,0],[9,15],[0,0]],55,59,1,trim)
+ for(let t=0;t<tau-.01;t+=tau/12)relief(oval(9+32*cos(t),32*sin(t),1.6,1.6,8),48,51,.5,'ink')
+ return faces
+}
+const colors={graphite:[66,70,78],slate:[91,96,104],black:[43,46,51],ink:[23,30,38],nickel:[190,184,172],ice:[163,183,211],steel:[173,176,181],blue:[34,140,184],gold:[217,161,81],violet:[142,112,216],pearl:[162,221,212],wood:[139,66,29],waves:[145,149,155],aurora:[70,128,192],weave:[55,61,69]}
+const models=Array.from({length:5},(_,i)=>sculpture(i))
+function render(buf,w,h,index,scale,cx,cy,rx,ry,rz,light){
+ let depth=new Float32Array(w*h).fill(-Infinity)
+ function project([u,v,z]){
+  let a=v*cos(rx)-z*sin(rx),b=v*sin(rx)+z*cos(rx),x=u*cos(ry)+b*sin(ry)
+  return [cx+scale*(x*cos(rz)-a*sin(rz)),cy+scale*(a*cos(rz)+x*sin(rz)),b*cos(ry)-u*sin(ry),u,v]
+ }
+ for(let [p,q,r,m] of models[index]){
+  let [x,y,z]=project(p),[a,b,c]=project(q),[d,e,f]=project(r)
+  let x0=max(0,Math.ceil(min(x,a,d))),x1=min(w-1,Math.floor(max(x,a,d))),y0=max(0,Math.ceil(min(y,b,e))),y1=min(h-1,Math.floor(max(y,b,e)))
+  if(x0>x1||y0>y1)continue
+  a-=x;b-=y;c-=z;d-=x;e-=y;f-=z
+  let det=a*e-b*d
+  if(abs(det)<1e-7)continue
+  let nx=(b*f-c*e)*scale/det,ny=(c*d-a*f)*scale/det,nz=1/Math.hypot(nx,ny,1)
+  nx*=nz;ny*=nz
+  let lit=.28+.37*nz+.43*max(0,nx*sin(light)-ny*.68+.65*nz)
+  let [R,G,B]=colors[m]
+  for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
+   let j=Y*w+X,l=((X-x)*e-(Y-y)*d)/det,k=(a*(Y-y)-b*(X-x))/det
+   if(l<-.00001||k<-.00001||k+l>1.00001)continue
+   let Z=z+c*l+f*k
+   if(Z<=depth[j])continue
+   depth[j]=Z
+   let u=p[0]+l*(q[0]-p[0])+k*(r[0]-p[0]),v=p[1]+l*(q[1]-p[1])+k*(r[1]-p[1])
+   let t=u*.004+v*.009+nx*3+ny*2-light,glint=max(0,1-abs(t)*1.32),rim=max(0,1-abs(t+1.95)*6)
+   let noise=sin(13*Math.floor(u*2)+71*Math.floor(v*2))*3
+   let g=lit*(.83+.16*cos(t*3.1))+.36*glint
+   let spec=glint**3*47+rim*29+noise+sin(v*7+sin(u*.02)) * 2
+   if(index && u< -40 && v< -15 && (m==='waves'||m==='ice'||m==='steel'))g*=.84
+   let A=R,D=G,C=B
+   if(m==='aurora'){A=100+76*sin(t*2);D=144+56*cos(t*2);C=203+29*cos(t)}
+   if(m==='waves')g+=.19*sin(4*Math.hypot(v*1.3+16*sin(u*.04),33*sin(u*.022))+2*sin(u*.14+v*.3))
+   if(m==='weave'){let U=(u+v)*.13,V=(v-u)*.13;g+=.26*cos(tau*((Math.floor(U)+Math.floor(V))&1?U:V))}
+   if(m==='wood'){let s=v+5*sin(u*.024+v*.04)+4*sin(u*.013);g+=.13*sin(s*2+sin(s*3))+.15*sin(s*.5);spec*=.35}
+   buf[j*4]=A*g+spec;buf[j*4+1]=D*g+spec;buf[j*4+2]=C*g+spec;buf[j*4+3]=255
+  }
+ }
+}
+const $=s=>document.querySelector(s),canvas=$('#scene'),ctx=canvas.getContext('2d'),tray=$('article'),slider=$('#light'),dialog=$('dialog')
+const names=['Shadow','Aurora','Heritage','Damascus','Carbon'],titles=['暗影','極光','傳承','大馬士革','碳纖']
+const finishes=['Matte graphite · Satin nickel','Anodized titanium · Violet trim','Walnut · Polished brass','Patterned steel · Pearl inlay','Carbon weave · Ice blue']
+const tw=['霧黑石墨 · 緞面鎳','陽極處理鈦金屬 · 紫羅蘭飾邊','胡桃木 · 拋光黃銅','波紋鋼 · 珍珠母貝鑲嵌','碳纖維編織 · 冰藍飾邊']
+let zh=navigator.language.startsWith('zh'),item=0,all=false,mute=false,pan=false,spin=false,rx,ry,rz,zoom,x,y,frame=0,clock=0,ac
+const t=(a,b)=>zh?b:a,reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function paint(c,w,h,fn){
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ let context=c.getContext('2d'),im=context.createImageData(w,h)
+ fn(im.data);context.putImageData(im,0,0)
+}
+let grain=document.createElement('canvas')
+paint(grain,180,180,b=>{for(let i=0;i<b.length;i+=4){b[i]=b[i+1]=b[i+2]=Math.random()*255;b[i+3]=255}})
+tray.style.setProperty('--grain','url('+grain.toDataURL()+')')
+let buttons=names.map((n,i)=>{
+ let e=document.createElement('button')
+ e.innerHTML='<canvas></canvas><span></span>'
+ $('nav').append(e)
+ paint(e.firstChild,500,100,b=>render(b,500,100,i,.46,250,50,-.25,0,0,-.65))
+ e.onclick=()=>select(i)
+ return e
+})
+function tone(drawer=false){
+ if(mute)return
+ try{
+ ac??=new AudioContext();ac.resume()
+ for(let [freq,delay,volume,len] of drawer?[[85,0,.095,.28],[112,.21,.12,.12],[710,.23,.02,.15]]:[[154,0,.09,.09],[940,.006,.025,.08],[1737,.009,.012,.14]]){
+  let o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay
+  o.frequency.setValueAtTime(freq,s);o.frequency.exponentialRampToValueAtTime(freq*.78,s+len)
+  g.gain.setValueAtTime(volume,s);g.gain.exponentialRampToValueAtTime(.0001,s+len)
+  o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)
+ }
+ }catch{}
+}
+function label(){
+ document.documentElement.lang=t('en','zh-Hant')
+ $('#brand').textContent=t('The Collector’s Cabinet','藏家的珍藏櫃')
+ $('#edition').textContent=t('Vol. I  /  Folding knives   ·   0','第一輯  /  折刀   ·   0')+(item+1)
+ $('h1').textContent=t(names[item],titles[item])
+ $('p').textContent=t(finishes[item],tw[item])
+ $('#hint').textContent=pan?t('Drag to pan · Scroll or pinch to zoom','拖曳平移 · 滾輪或雙指縮放'):t('Drag to rotate · Scroll or pinch to zoom','拖曳旋轉 · 滾輪或雙指縮放')
+ $('#lamp').textContent=t('Studio light','棚燈')
+ $('#lang').textContent=t('繁中','EN')
+ $('#compare').textContent=all?t('Inspect','細看'):t('View all five','全部展示')
+ $('#sound').textContent=mute?t('Sound off','靜音'):t('Sound on','音效開')
+ $('#turn').textContent=spin?t('Pause','暫停'):t('Auto rotate','自動旋轉')
+ $('#turn').hidden=all
+ $('#hint').hidden=pan&&zoom>2
+ tray.classList.toggle('all',all)
+ for(let [id,name] of Object.entries({minus:t('Zoom out','縮小'),plus:t('Zoom in','放大'),reset:t('Reset view','重設視角'),pan:t('Pan','平移'),help:t('Controls','操作說明'),macro:t('Macro view','微距'),scene:all?t('Collection','全系列'):t(names[item],titles[item])})){
+  $('#'+id).setAttribute('aria-label',name);$('#'+id).title=name
+ }
+ $('#pan').setAttribute('aria-pressed',pan)
+ buttons.forEach((e,i)=>{e.lastChild.textContent=t(names[i],titles[i]);e.setAttribute('aria-pressed',!all&&item===i)})
+ $('dialog div').textContent=t('Volume I · Folding knives\nFive original display sculptures.\n\nDrag to rotate. Use Q / E to roll. Shift-drag, right-drag or use two fingers to pan. Pinch or scroll to zoom. Select a row in the open drawer to inspect it.\n\n◎   Macro view     ✥   Pan     ↺   Reset\n1–5   Select piece\nArrows   Rotate · Shift + arrows   Pan\n+ / −   Zoom · R   Reset · V   Drawer','第一輯 · 折刀\n五件原創靜態雕塑。\n\n拖曳旋轉，Q / E 翻轉，按住 Shift 拖曳、右鍵拖曳或雙指平移。雙指或滾輪縮放。在抽屜內點選任一列即可細看。\n\n◎ 微距　✥ 平移　↺ 重設\n1–5 選擇藏品\n方向鍵旋轉，搭配 Shift 平移\n+ / − 縮放　R 重設　V 抽屜')
+}
+let points=new Map()
+function request(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(now){
+ frame=0
+ if(spin){rx+=min(50,now-clock)*.00052;clock=now;request()}
+ let W=tray.clientWidth,H=tray.clientHeight,fast=points.size||spin
+ let ratio=min(devicePixelRatio||1,fast?1:2,Math.sqrt((fast?520000:2300000)/(W*H)))
+ let w=max(1,Math.round(W*ratio)),h=max(1,Math.round(H*ratio)),light=slider.value/100
+ const narrow=W<H*.95
+ tray.style.background='radial-gradient(ellipse at '+(50+light*14)+'% 39%,#444343,#27282a 54%,#121215 100%)'
+ paint(canvas,w,h,b=>{
+  if(all)for(let i=0;i<5;i++)render(b,w,h,i,min(w*.82/980,h/1010),w*.54,h*(i+.5)/5,-.32,0,0,light)
+  else render(b,w,h,item,min(w*(narrow?.99:.88)/980,h*.00205)*zoom,w*(.5+x),h*(.51+y),rx,ry,rz,light)
+ })
+ if(all){
+  ctx.fillStyle='#dfbc86';ctx.font=ratio*15+'px Georgia';ctx.textAlign='center'
+  for(let i=0;i<5;i++){
+   ctx.fillText('0'+(i+1),w*.065,h*(i+.5)/5+5*ratio)
+   if(i){ctx.fillStyle='#ffffff22';ctx.fillRect(w*.04,h*i/5,w*.92,1);ctx.fillStyle='#dfbc86'}
+  }
+ }
+}
+function reset(){
+ x=y=ry=0;rx=-.34;zoom=1;rz=tray.clientWidth<tray.clientHeight*.95?-.49:-min(.26,tray.clientHeight/tray.clientWidth*.52)
+ spin=pan=false;points.clear();label();request()
+}
+function select(i,group=false){
+ const change=all!==group
+ item=i;all=group;tone(change);reset()
+ if(!reduced.matches&&canvas.animate)(change?tray:canvas).animate([{transform:change?'translateY(-50%)':'translateY(-10px)',opacity:.1},{transform:'translateY(0)',opacity:1}],{duration:change?380:210,easing:'ease-out'})
+}
+$('#compare').onclick=()=>select(item,!all)
+$('#reset').onclick=()=>{slider.value=-65;reset();tone()}
+$('#sound').onclick=()=>{mute=!mute;label();tone()}
+$('#lang').onclick=()=>{zh=!zh;label()}
+$('#help').onclick=()=>dialog.showModal()
+$('#turn').onclick=()=>{spin=!spin;clock=performance.now();label();request()}
+$('#pan').onclick=()=>{pan=!pan;label()}
+$('#macro').onclick=()=>{if(zoom>2)reset();else{reset();zoom=3.5;pan=true;label()}tone()}
+function magnify(f){zoom=max(.45,min(7,zoom*f));request()}
+$('#minus').onclick=()=>magnify(.8)
+$('#plus').onclick=()=>magnify(1.25)
+slider.oninput=request
+canvas.onwheel=e=>{if(!all){e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))}}
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onpointerdown=e=>{
+ if(all){select(min(4,max(0,Math.floor(e.offsetY/canvas.clientHeight*5))));return}
+ if(spin){spin=false;label()}
+ canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,e)
+}
+function move(dx,dy){
+ x=max(-zoom*.5,min(zoom*.5,x+dx/tray.clientWidth));y=max(-zoom*.5,min(zoom*.5,y+dy/tray.clientHeight));request()
+}
+canvas.onpointermove=e=>{
+ let p=points.get(e.pointerId)
+ if(!p)return
+ let dx=e.clientX-p.clientX,dy=e.clientY-p.clientY
+ points.set(e.pointerId,e)
+ if(points.size>1){
+  let q=[...points.values()].find(v=>v.pointerId!==e.pointerId),dist=v=>max(5,Math.hypot(q.clientX-v.clientX,q.clientY-v.clientY))
+  let angle=v=>Math.atan2(v.clientY-q.clientY,v.clientX-q.clientX);rz+=angle(e)-angle(p);magnify(dist(e)/dist(p));move(dx/2,dy/2)
+ }else if(pan||e.shiftKey||e.buttons===2)move(dx,dy)
+ else{ry+=dx*.012;rx-=dy*.012;request()}
+}
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{points.delete(e.pointerId);request()}
+window.addEventListener('keydown',e=>{
+ if(dialog.open||e.target===slider||e.ctrlKey||e.metaKey||e.altKey)return
+ let k=e.key.toLowerCase()
+ if(/^[1-5]$/.test(k))return select(+k-1)
+ if(k==='v')return $('#compare').click()
+ if(all)return
+ let dx=+(k==='arrowright')-(k==='arrowleft'),dy=+(k==='arrowdown')-(k==='arrowup')
+ if(dx||dy){e.preventDefault();if(e.shiftKey||pan)move(dx*25,dy*25);else{rx-=dy*.14;ry+=dx*.14;request()}}
+ if(k==='+'||k==='=')magnify(1.2)
+ if(k==='-')magnify(1/1.2)
+ if(k==='q'||k==='e'){rz+=k==='q'?-.1:.1;request()}
+ if(k==='r')$('#reset').click()
+})
+new ResizeObserver(request).observe(tray)
+reset()
+</script></body></html>
