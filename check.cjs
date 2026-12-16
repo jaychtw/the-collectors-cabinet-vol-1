@@ -13,6 +13,7 @@ for(let i=0;i<5;i++){
  check(pixels.filter((v,j)=>j%4===3&&v===255).length>9000)
 }
 raf(1)
+let initial=rx; $("#flip").click();check(Math.abs(rx-initial-Math.PI)<.001);reset();check(rx===initial)
 buttons.forEach((e,i)=>{e.click();raf(1);check(item===i)})
 $('#compare').click();raf(2);check(all)
 canvas.onpointerdown({offsetY:145});raf(3);check(item===1&&!all)
