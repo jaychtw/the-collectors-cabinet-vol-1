@@ -13,6 +13,7 @@ Shadow, Aurora, Heritage, Damascus and Carbon are original static display sculpt
 | --- | --- |
 | Select | Thumbnail or 1–5 |
 | Compare | V |
+| Flip to reveal reverse artwork | F |
 | Rotate | Drag or arrow keys |
 | Roll | Two-finger twist or Q / E |
 | Zoom | Wheel, pinch or + / − |
